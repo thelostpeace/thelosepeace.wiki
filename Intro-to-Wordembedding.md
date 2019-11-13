@@ -17,7 +17,7 @@ wordembedding发展史上一个比较大的跨越就是[Distributional Semantics
  - Skipgram：取窗口大小为2，则用`wordembedding`为输入，`wanna``train``with``given`为输出
   
 本文仅以Skipgram为例，CBOW和Skipgram差异并不大。Skipgram需要最大化给定输入词，预测给定窗口里词的概率，即
-<center><a href="https://www.codecogs.com/eqnedit.php?latex=\frac{1}{T}\sum_{t=1}^{T}\sum_{-c\leqslant&space;j\leq&space;c,&space;j\neq&space;0}\log&space;p(w_{t&plus;j}|w_{t})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{1}{T}\sum_{t=1}^{T}\sum_{-c\leqslant&space;j\leq&space;c,&space;j\neq&space;0}\log&space;p(w_{t&plus;j}|w_{t})" title="\frac{1}{T}\sum_{t=1}^{T}\sum_{-c\leqslant j\leq c, j\neq 0}\log p(w_{t+j}|w_{t})" /></a></center>   
+<p align="center"><a href="https://www.codecogs.com/eqnedit.php?latex=\frac{1}{T}\sum_{t=1}^{T}\sum_{-c\leqslant&space;j\leq&space;c,&space;j\neq&space;0}\log&space;p(w_{t&plus;j}|w_{t})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{1}{T}\sum_{t=1}^{T}\sum_{-c\leqslant&space;j\leq&space;c,&space;j\neq&space;0}\log&space;p(w_{t&plus;j}|w_{t})" title="\frac{1}{T}\sum_{t=1}^{T}\sum_{-c\leqslant j\leq c, j\neq 0}\log p(w_{t+j}|w_{t})" /></a></p>   
 
 传统会以简单的对输出做一个Softmax，即
 <center><a href="https://www.codecogs.com/eqnedit.php?latex=p(w_{O}|w_{I})&space;=&space;\frac{\exp&space;(v_{w_{O}}^{'}.^{T}v_{w_{I}})}{\sum_{w=1}^{W}\exp(v_{w}^{'}.^{T}v_{w_{I}})}" target="_blank"><img src="https://latex.codecogs.com/png.latex?p(w_{O}|w_{I})&space;=&space;\frac{\exp&space;(v_{w_{O}}^{'}.^{T}v_{w_{I}})}{\sum_{w=1}^{W}\exp(v_{w}^{'}.^{T}v_{w_{I}})}" title="p(w_{O}|w_{I}) = \frac{\exp (v_{w_{O}}^{'}.^{T}v_{w_{I}})}{\sum_{w=1}^{W}\exp(v_{w}^{'}.^{T}v_{w_{I}})}" /></a></center>  
