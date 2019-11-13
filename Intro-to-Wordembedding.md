@@ -7,7 +7,7 @@ wordembedding发展史上一个比较大的跨越就是[Distributional Semantics
 
 #### word2vec原理
 <p align="center">
-![](https://github.com/thelostpeace/thelosepeace/blob/master/image/skipgram_cbow.png?raw=true)
+<img src="https://github.com/thelostpeace/thelosepeace/blob/master/image/skipgram_cbow.png?raw=true">
 </p>
   
 
