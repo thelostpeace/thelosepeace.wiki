@@ -7,6 +7,7 @@ wordembedding发展史上一个比较大的跨越就是[Distributional Semantics
 
 #### word2vec原理
 <center>![](https://github.com/thelostpeace/thelosepeace/blob/master/image/skipgram_cbow.png?raw=true)</center>
+  
 
 **eg. I wanna train wordembedding with given training data.**
   
