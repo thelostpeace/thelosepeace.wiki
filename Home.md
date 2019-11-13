@@ -1,1 +1,4 @@
 Welcome to my tree hole!
+
+### NLP & ML
+ - [Intro to Wordembedding](https://github.com/thelostpeace/thelosepeace/wiki/Intro-to-Wordembedding)
