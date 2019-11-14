@@ -324,7 +324,7 @@ Subword Model，其思想就是考虑到词的形态学，很多语言都会有p
 fasttext存储word，也是用的HashTable，大致结构与word2vec相同。
 
 其实对于`where`，默认`minn`是3，`maxnn`是6，对于其实际存储的character-ngram为  
-`<wh``<whe``<wher``<where``whe``wher``where``where>``her``here``here>``ere``ere>``re>`  
+`<wh` `<whe` `<wher` `<where` `whe` `wher` `where` `where>` `her` `here` `here>` `ere` `ere>` `re>`  
 这样能更好是适用于prefix，stem，suffix长度的变化，也能很好的保留词的原意。
 
 ```
