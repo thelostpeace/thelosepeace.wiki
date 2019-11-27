@@ -11,7 +11,7 @@ wordembedding发展史上一个比较大的跨越就是[Distributional Semantics
 **eg. I wanna train wordembedding with given training data.**
   
  - CBOW: 取窗口大小为2，则用`wanna` `train` `with` `given`为输入，`wordembedding`为输出
- - Skipgram：取窗口大小为2，则用`wordembedding`为输入，`wanna``train``with``given`为输出
+ - Skipgram：取窗口大小为2，则用`wordembedding`为输入，`wanna` `train` `with` `given`为输出
   
 本文仅以Skipgram为例，CBOW和Skipgram差异并不大。Skipgram需要最大化给定输入词，预测给定窗口里词的概率，即
 <p align="center"><a href="https://www.codecogs.com/eqnedit.php?latex=\frac{1}{T}\sum_{t=1}^{T}\sum_{-c\leqslant&space;j\leq&space;c,&space;j\neq&space;0}\log&space;p(w_{t&plus;j}|w_{t})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{1}{T}\sum_{t=1}^{T}\sum_{-c\leqslant&space;j\leq&space;c,&space;j\neq&space;0}\log&space;p(w_{t&plus;j}|w_{t})" title="\frac{1}{T}\sum_{t=1}^{T}\sum_{-c\leqslant j\leq c, j\neq 0}\log p(w_{t+j}|w_{t})" /></a></p>   
@@ -110,7 +110,7 @@ SubSampling:
 
 <p align="center"><img height=300 src="https://github.com/thelostpeace/thelosepeace/blob/master/image/subsampling_graph.png?raw=true"></p>
 
-subsampling的目的就是为了去除一些可能的无意义的高频词，例如`the``and``for`等等。
+subsampling的目的就是为了去除一些可能的无意义的高频词，例如`the` `and` `for`等等。
 
 #### word2vec实现
 1. 用简单的hash表存储词，一个hash vector，一个word vector，数据读取时会不断的调整hash表大小来节省内存空间，其一是hash表达到总量70%是去调词频为1的词，然后扩容，第二次扩容去调词频为2的，依次增加，后续会再做一次参数指定的最小词频的词过滤，会再次对hash表做调整。简而言之，稀有词会被从词表里去掉。往往对于某个具体的场景来说，稀有词往往会是一个keyword，这样就要求wordembedding训练的数据量非常大，减少稀有词数量，这样用作基础的embedding，也会更合适。fasttext通过另一种方式解决了这个问题。
@@ -312,7 +312,7 @@ O(time) = vocab_size/2 + vocab_size/4 + ... + vocab_size / n
 fasttext是一个词预测一个词，即演变成一个二分类问题。
 <p align="center"><img height=480 src="https://github.com/thelostpeace/thelosepeace/blob/master/image/fasttext.png?raw=true"></p>
 
-Subword Model，其思想就是考虑到词的形态学，很多语言都会有prefix，stem，suffix，fasttext将character-ngram当作一个可调整的参数，不同语言的prefix，suffix的长度会有差异。这么做对于稀有词的表示是有益的，因为数据预处理过程中会去调一些稀有词，对于没有出现在语料里的词也是可以做表示的。其实对于象形文字中文来说，这个思想有更好的适用性，例如`魑魅魍魉``饕餮``圆圈`在表意上就很相近。  
+Subword Model，其思想就是考虑到词的形态学，很多语言都会有prefix，stem，suffix，fasttext将character-ngram当作一个可调整的参数，不同语言的prefix，suffix的长度会有差异。这么做对于稀有词的表示是有益的，因为数据预处理过程中会去调一些稀有词，对于没有出现在语料里的词也是可以做表示的。其实对于象形文字中文来说，这个思想有更好的适用性，例如`魑魅魍魉` `饕餮` `圆圈`在表意上就很相近。  
 去character-ngram为3，对于`where`,表示为  
 `<wh` `whe` `her` `ere` `re>`  
 分值计算变为所有character-ngram的和：
