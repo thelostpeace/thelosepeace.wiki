@@ -10,7 +10,7 @@ wordembedding发展史上一个比较大的跨越就是[Distributional Semantics
 
 **eg. I wanna train wordembedding with given training data.**
   
- - CBOW: 取窗口大小为2，则用`wanna``train``with``given`为输入，`wordembedding`为输出
+ - CBOW: 取窗口大小为2，则用`wanna` `train` `with` `given`为输入，`wordembedding`为输出
  - Skipgram：取窗口大小为2，则用`wordembedding`为输入，`wanna``train``with``given`为输出
   
 本文仅以Skipgram为例，CBOW和Skipgram差异并不大。Skipgram需要最大化给定输入词，预测给定窗口里词的概率，即
