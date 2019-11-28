@@ -165,7 +165,6 @@ acc:  0.958320428591
 ### A Simple Chinese Word Segment Server
 以上文描述的方法，以Thrift为RPC写了一个简易的中文分词的Server，见
 [https://github.com/thelostpeace/word_seg](https://github.com/thelostpeace/word_seg)  
-编写中...不会太复杂...博客我先不要脸的发了先...
 
 ### TreeHole
 虽然CRF能够保存一定的上下文信息，但是所保存的信息取决于其窗口大小，还是有一定的局限性的，后续我会考虑用BiLSTM + CRF的方式或者其他结合RNN的方式去做一个实现。  
